@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowLeft, ArrowRight, Check, Menu, Pause, Play, RotateCcw, Sparkles, Volume2, X } from 'lucide-react'
+import PoemScene, { sceneNames } from './PoemScene.jsx'
 
 const poemLines = [
   "Even rocks crack, I'm telling you,",
@@ -62,6 +63,7 @@ const tamilStanzas = [
     'மனிதர்களைப் பற்றி என்ன சொல்ல?',
   ] },
 ]
+const tamilPoemLines = tamilStanzas.flatMap((stanza) => stanza.lines)
 
 const narration = [
   {
@@ -125,11 +127,27 @@ const tamilExplanations = [
   { question: 'கற்களை மனிதர்களுடன் ஏன் ஒப்பிடுகிறார்கள்?', answer: 'மனிதர்களும் வெளியில் வலிமையாகத் தெரியலாம்; ஆனால் உள்ளே வேதனை மறைந்திருக்கலாம்.' },
 ]
 
-const visualExplanations = [
-  { tamil: 'கல் என்றால் கடினமான பொருள். ஆனால் நேரம் செல்லும்போது பிளவுகள் ஏற்படலாம்.', label: 'கல் மற்றும் பிளவு', image: '/rock-fracture.svg' },
-  { tamil: 'பெருமையாக நிமிர்ந்து நிற்கும் மனிதரைப் போல கற்கள் தம்மை வெளிப்படுத்துகின்றன.', label: 'அமைதியான மேற்பரப்பு', image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82' },
-  { tamil: 'கடல் தொடர்ந்து நகரும்; வாழ்க்கையின் மாற்றங்களும் மனிதனின் மனதில் தொடர்ந்திருக்கும்.', label: 'நகரும் அலைகள்', image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82' },
-  { tamil: 'ஒரு சிறிய காயம் கடினமான கல்லிலும் மாற்றத்தை உருவாக்கலாம். மனித மனமும் இப்படித்தான்.', label: 'திறந்த காயம்', image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=82' },
+const poemVisualNotes = [
+  { title: 'The first fracture', tamilTitle: 'முதல் பிளவு', description: 'A hard, whole rock opens along one fine fracture.', tamilDescription: 'கடினமான முழுக் கல்லில் ஒரு நுண்ணிய பிளவு தோன்றுகிறது.' },
+  { title: 'More than age', tamilTitle: 'வயது மட்டும் காரணமல்ல', description: 'A crack can appear for reasons beyond the passing years.', tamilDescription: 'காலம் கடப்பது மட்டுமல்ல; வேறு அழுத்தங்களாலும் பிளவு ஏற்படலாம்.' },
+  { title: 'Stones at rest', tamilTitle: 'அசையாமல் கிடக்கும் கற்கள்', description: 'The rocks lie still against the shore for a long time.', tamilDescription: 'கற்கள் நீண்ட காலமாகக் கரையோரத்தில் அசையாமல் கிடக்கின்றன.' },
+  { title: 'Heat and cold', tamilTitle: 'வெப்பமும் குளிரும்', description: 'One rock sits between hot sunlight and cold weather.', tamilDescription: 'ஒரே கல் வெயிலுக்கும் குளிருக்கும் இடையே இருக்கிறது.' },
+  { title: 'Years passing', tamilTitle: 'ஆண்டுகள் கடக்கின்றன', description: 'Sun and seasons circle the same rock, year after year.', tamilDescription: 'ஆண்டுதோறும் பருவங்கள் அதே கல்லைச் சுற்றிக் கடக்கின்றன.' },
+  { title: 'An illusion of calm', tamilTitle: 'அமைதியின் மாயை', description: 'The water looks smooth while a fracture waits beneath it.', tamilDescription: 'மேற்பரப்பு அமைதியாகத் தெரிந்தாலும், கீழே பிளவு மறைந்திருக்கிறது.' },
+  { title: 'A hidden crack', tamilTitle: 'மறைந்த பிளவு', description: 'The stone does not move, so its thin crack is easy to miss.', tamilDescription: 'கல் அசையாததால் அதன் மெல்லிய பிளவு கண்ணுக்குத் தெரிவதில்லை.' },
+  { title: 'A proud silence', tamilTitle: 'பெருமையான மௌனம்', description: 'The upright rock seems self-contained and untroubled.', tamilDescription: 'நிமிர்ந்து நிற்கும் கல் கவலையற்ற உறுதியுடன் தோன்றுகிறது.' },
+  { title: 'The long wait', tamilTitle: 'நீண்ட காத்திருப்பு', description: 'Days and seasons circle as the rock waits in silence.', tamilDescription: 'நாட்களும் பருவங்களும் கடக்க, கல் மௌனமாகக் காத்திருக்கிறது.' },
+  { title: 'No one has come', tamilTitle: 'யாரும் இன்னும் வரவில்லை', description: 'The distant shore is empty; the force has not arrived.', tamilDescription: 'தொலைவில் கரை வெறுமையாக உள்ளது; உடைக்கும் சக்தி இன்னும் வரவில்லை.' },
+  { title: 'Still waiting', tamilTitle: 'காத்திருப்பு தொடர்கிறது', description: 'Nothing has changed on the surface, and the wait continues.', tamilDescription: 'மேற்பரப்பில் மாற்றமில்லை; காத்திருப்பு தொடர்ந்து நீள்கிறது.' },
+  { title: 'Moss and seaweed', tamilTitle: 'பாசியும் கடற்பாசியும்', description: 'Green moss gathers on the stone as seaweed begins to sway.', tamilDescription: 'கல்லில் பாசி படர, கடற்பாசி அசையத் தொடங்குகிறது.' },
+  { title: 'Seaweed in motion', tamilTitle: 'அசையும் கடற்பாசி', description: 'Seaweed bends and swirls with the restless water.', tamilDescription: 'அமைதியற்ற நீருடன் கடற்பாசி வளைந்து சுழல்கிறது.' },
+  { title: 'The sea surges', tamilTitle: 'கடல் பொங்கி எழுகிறது', description: 'A strong wave bursts forward and sweeps across the shore.', tamilDescription: 'ஒரு பெரிய அலை முன்னேறி கரையைக் கடந்து செல்கிறது.' },
+  { title: 'Still as stone', tamilTitle: 'கல்லைப் போல அசையாமல்', description: 'The water moves around the rock, but the rock looks still.', tamilDescription: 'கல்லைச் சுற்றி நீர் நகர்கிறது; கல் மட்டும் அசையாமல் தெரிகிறது.' },
+  { title: 'A small wave', tamilTitle: 'ஒரு சிறிய அலை', description: 'A gentle wave reaches the rock and softly touches its edge.', tamilDescription: 'மென்மையான சிறிய அலை கல்லின் விளிம்பைத் தொட்டு செல்கிறது.' },
+  { title: 'Coming and going', tamilTitle: 'வந்து போகும் அலை', description: 'The same small wave returns, then slips away again.', tamilDescription: 'அதே சிறிய அலை மீண்டும் வந்து, பிறகு விலகிச் செல்கிறது.' },
+  { title: 'An open wound', tamilTitle: 'திறந்த காயம்', description: 'The hidden fracture becomes a bright, visible opening.', tamilDescription: 'மறைந்திருந்த பிளவு தெளிவாகத் திறந்த காயமாகிறது.' },
+  { title: 'The sudden break', tamilTitle: 'திடீர் பிளவு', description: 'A crack appears at once, startling us with what was hidden.', tamilDescription: 'மறைந்திருந்தது திடீரென வெளிப்பட்டு நம்மை வியப்பில் ஆழ்த்துகிறது.' },
+  { title: 'All the more so, people', tamilTitle: 'மனிதர்களுக்கும் அதைவிட அதிகம்', description: 'A person can look composed while carrying a hidden fracture.', tamilDescription: 'ஒருவர் அமைதியாகத் தோன்றினாலும், உள்ளே வலியைச் சுமந்திருக்கலாம்.' },
 ]
 
 const questions = [
@@ -179,6 +197,8 @@ function App() {
   const [speechNotice, setSpeechNotice] = useState('')
   const [activeStanza, setActiveStanza] = useState(0)
   const [firstThought, setFirstThought] = useState(null)
+  const [visualIndex, setVisualIndex] = useState(0)
+  const [visualPlaying, setVisualPlaying] = useState(false)
   const [presentation, setPresentation] = useState({ active: false, paused: false, phase: 0, elapsed: 0 })
   const [lastSpokenPhase, setLastSpokenPhase] = useState(0)
   const [game, setGame] = useState({ level: 0, cracks: 0, score: 0, selected: null, feedback: '', complete: false })
@@ -186,6 +206,9 @@ function App() {
   const speechRef = useRef(null)
   const sequenceEnd = useRef(narration.length - 1)
   const speakAt = useRef(null)
+  const playPoemLine = useRef(null)
+  const playVisualStory = useRef(null)
+  const visualPlayback = useRef(false)
 
   useEffect(() => {
     if (!hasSpeech) return undefined
@@ -203,6 +226,8 @@ function App() {
       setSpeechNotice('Speech synthesis is not available in this browser. Try a recent version of Chrome, Edge, or Safari.')
       return
     }
+    visualPlayback.current = false
+    setVisualPlaying(false)
     const currentRun = ++speechRun.current
     window.speechSynthesis.cancel()
     sequenceEnd.current = endIndex
@@ -237,6 +262,69 @@ function App() {
     window.speechSynthesis.speak(utterance)
   }
 
+  playPoemLine.current = (lineIndex) => {
+    if (!hasSpeech || lineIndex < 0 || lineIndex >= poemLines.length) return
+    const currentRun = ++speechRun.current
+    window.speechSynthesis.cancel()
+    const text = language === 'tamil' ? tamilPoemLines[lineIndex] : poemLines[lineIndex]
+    const languagePrefix = language === 'tamil' ? 'ta' : 'en'
+    const voice = voices.find((item) => item.voiceURI === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix))
+      || voices.find((item) => item.lang.toLowerCase().startsWith(languagePrefix))
+    const utterance = new window.SpeechSynthesisUtterance(text)
+    if (voice) utterance.voice = voice
+    utterance.lang = voice?.lang || (language === 'tamil' ? 'ta-IN' : 'en-US')
+    utterance.rate = .9
+    setVisualIndex(lineIndex)
+    setSpeaking(true)
+    setSpeechPaused(false)
+    setSpeechNotice('')
+    utterance.onend = () => {
+      if (currentRun !== speechRun.current) return
+      if (!visualPlayback.current) {
+        setSpeaking(false)
+        setSpeechPaused(false)
+        return
+      }
+      const nextLine = lineIndex + 1
+      if (nextLine >= poemLines.length) {
+        visualPlayback.current = false
+        setVisualPlaying(false)
+        setSpeaking(false)
+        setSpeechPaused(false)
+        return
+      }
+      const nextStanza = stanzas.findIndex(({ lines: [start, end] }) => nextLine >= start && nextLine <= end)
+      setVisualIndex(nextLine)
+      setActiveStanza(nextStanza)
+      window.setTimeout(() => {
+        if (currentRun === speechRun.current && visualPlayback.current) playPoemLine.current?.(nextLine)
+      }, 220)
+    }
+    utterance.onerror = (event) => {
+      if (currentRun !== speechRun.current || ['canceled', 'interrupted'].includes(event.error)) return
+      visualPlayback.current = false
+      setVisualPlaying(false)
+      setSpeaking(false)
+      setSpeechPaused(false)
+      setSpeechNotice('The selected voice could not read this sentence. Choose another voice and try again.')
+    }
+    speechRef.current = utterance
+    window.speechSynthesis.speak(utterance)
+  }
+
+  playVisualStory.current = (lineIndex = visualIndex) => {
+    visualPlayback.current = true
+    setVisualPlaying(true)
+    setVisualIndex(lineIndex)
+    const stanzaIndex = stanzas.findIndex(({ lines: [start, end] }) => lineIndex >= start && lineIndex <= end)
+    setActiveStanza(stanzaIndex)
+    if (hasSpeech) {
+      playPoemLine.current?.(lineIndex)
+    } else {
+      setSpeechNotice('Speech is unavailable in this browser. The visual story will continue without audio.')
+    }
+  }
+
   useEffect(() => {
     if (guideIndex >= 2 && guideIndex <= 5) setActiveStanza(guideIndex - 2)
   }, [guideIndex])
@@ -269,24 +357,68 @@ function App() {
     if (phaseIndex === lastSpokenPhase) return
     setLastSpokenPhase(phaseIndex)
     if (phaseIndex === 0) speakAt.current?.(0, 0)
-    if (phaseIndex === 1) speakAt.current?.(1, 6)
+    if (phaseIndex === 1) playVisualStory.current?.(0)
     if (phaseIndex === 2) stopSpeech()
     if (phaseIndex === 3) speakAt.current?.(7, 7)
   }, [presentation.active, presentation.phase])
 
+  useEffect(() => {
+    if (!visualPlaying || hasSpeech || speechPaused) return undefined
+    const timer = window.setTimeout(() => {
+      const nextLine = visualIndex + 1
+      if (nextLine >= poemLines.length) {
+        visualPlayback.current = false
+        setVisualPlaying(false)
+        return
+      }
+      setVisualIndex(nextLine)
+      const nextStanza = stanzas.findIndex(({ lines: [start, end] }) => nextLine >= start && nextLine <= end)
+      setActiveStanza(nextStanza)
+    }, 2800)
+    return () => window.clearTimeout(timer)
+  }, [visualPlaying, hasSpeech, speechPaused, visualIndex])
+
   const stopSpeech = () => {
     speechRun.current += 1
+    visualPlayback.current = false
     if (hasSpeech) window.speechSynthesis.cancel()
+    setVisualPlaying(false)
     setSpeaking(false)
     setSpeechPaused(false)
   }
 
   const replayNarration = (index) => speakAt.current?.(index, index)
+  const showPoemLine = (lineIndex) => {
+    stopSpeech()
+    setVisualIndex(lineIndex)
+    const stanzaIndex = stanzas.findIndex(({ lines: [start, end] }) => lineIndex >= start && lineIndex <= end)
+    setActiveStanza(stanzaIndex)
+  }
+  const toggleVisualStory = () => {
+    if (speechPaused) {
+      visualPlayback.current = true
+      setVisualPlaying(true)
+      setSpeechPaused(false)
+      if (hasSpeech) window.speechSynthesis.resume()
+      return
+    }
+    if (visualPlaying) {
+      visualPlayback.current = false
+      setVisualPlaying(false)
+      if (hasSpeech && speaking) {
+        window.speechSynthesis.pause()
+        setSpeechPaused(true)
+      }
+      return
+    }
+    playVisualStory.current?.(visualIndex)
+  }
 
   const startPresentation = () => {
     stopSpeech()
     setMobileOpen(false)
     setFirstThought(null)
+    setVisualIndex(0)
     setGame({ level: 0, cracks: 0, score: 0, selected: null, feedback: '', complete: false })
     setLastSpokenPhase(0)
     setPresentation({ active: true, paused: false, phase: 0, elapsed: 0 })
@@ -350,6 +482,8 @@ function App() {
   const waitingForGame = presentation.active && presentation.phase === 2 && presentation.elapsed >= phases[2].seconds && !game.complete
   const journeyComplete = presentation.phase === phases.length - 1 && presentation.elapsed >= phases[phases.length - 1].seconds
   const canContinue = presentation.phase === 0 ? firstThought !== null : presentation.phase !== 2 || game.complete
+  const displayedPoemLines = language === 'tamil' ? tamilPoemLines : poemLines
+  const currentVisual = poemVisualNotes[visualIndex]
 
   return <div className={`experience-shell ${presentation.active ? 'guided-active' : ''}`}>
     <header className="xp-header">
@@ -429,26 +563,50 @@ function App() {
       <section id="poem" className="poem-section section-wrap">
         <div className="poem-section-heading"><div><span className="eyebrow">READ · 02</span><h2>The poem, one moment at a time.</h2></div><span className="poem-credit">PRIDE <i> / </i> DAHLIA RAVIKOVITCH</span></div>
         <div className="poem-reader">
-          <div className="stanza-rail" aria-label="Choose a poem section">{stanzas.map((stanza, index) => <button key={stanza.title} className={`${activeStanza === index ? 'active' : ''} ${guideIndex === index + 2 ? 'narrated' : ''}`} onClick={() => setActiveStanza(index)} aria-label={`Show stanza ${index + 1}: ${stanza.title}`}><span>0{index + 1}</span><i /></button>)}</div>
+          <div className="stanza-rail" aria-label="Choose a poem section">{stanzas.map((stanza, index) => <button key={stanza.title} className={`${activeStanza === index ? 'active' : ''} ${guideIndex === index + 2 ? 'narrated' : ''}`} onClick={() => showPoemLine(stanza.lines[0])} aria-label={`Show stanza ${index + 1}: ${stanza.title}`}><span>0{index + 1}</span><i /></button>)}</div>
           <AnimatePresence mode="wait"><motion.div className="stanza-view" key={activeStanza} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.32 }}>
             <span className="stanza-count">STANZA 0{activeStanza + 1} <i> / 04</i></span>
             <h3>{language === 'tamil' ? tamilStanzas[activeStanza].title : stanzas[activeStanza].title}</h3>
-            <div className="poem-lines">{(language === 'tamil' ? tamilStanzas[activeStanza].lines : poemLines.slice(stanzas[activeStanza].lines[0], stanzas[activeStanza].lines[1] + 1)).map((line, index) => <p key={line} className={guideIndex === activeStanza + 2 && speaking ? 'spoken-line' : ''}>{line}</p>)}</div>
-            <button className="replay-stanza" onClick={() => replayNarration(activeStanza + 2)}><Volume2 size={15} /> REPLAY THIS STANZA</button>
+            <div className="poem-lines">{displayedPoemLines.slice(stanzas[activeStanza].lines[0], stanzas[activeStanza].lines[1] + 1).map((line, index) => {
+              const lineIndex = stanzas[activeStanza].lines[0] + index
+              return <button type="button" key={line} className={`poem-sentence ${visualIndex === lineIndex ? 'selected' : ''} ${visualPlaying && visualIndex === lineIndex ? 'spoken-line' : ''}`} onClick={() => showPoemLine(lineIndex)} aria-label={`Show visual scene ${lineIndex + 1}: ${line}`} aria-current={visualIndex === lineIndex ? 'true' : undefined}>
+                <span>{lineIndex + 1}</span>{line}
+              </button>
+            })}</div>
+            <button className="replay-stanza" onClick={() => playVisualStory.current?.(stanzas[activeStanza].lines[0])}><Volume2 size={15} /> PLAY THIS STANZA WITH VISUALS</button>
           </motion.div></AnimatePresence>
-          <div className="stanza-arrows"><button aria-label="Previous stanza" onClick={() => setActiveStanza((current) => Math.max(0, current - 1))} disabled={activeStanza === 0}><ArrowLeft size={17} /></button><button aria-label="Next stanza" onClick={() => setActiveStanza((current) => Math.min(stanzas.length - 1, current + 1))} disabled={activeStanza === stanzas.length - 1}><ArrowRight size={17} /></button></div>
+          <div className="stanza-arrows"><button aria-label="Previous stanza" onClick={() => showPoemLine(stanzas[Math.max(0, activeStanza - 1)].lines[0])} disabled={activeStanza === 0}><ArrowLeft size={17} /></button><button aria-label="Next stanza" onClick={() => showPoemLine(stanzas[Math.min(stanzas.length - 1, activeStanza + 1)].lines[0])} disabled={activeStanza === stanzas.length - 1}><ArrowRight size={17} /></button></div>
         </div>
-        {language === 'tamil' && <div className="visual-reading">
-          <div className="visual-reading-copy">
-            <span className="eyebrow">பார்வை விளக்கம் · VISUAL MEANING</span>
-            <h3>{visualExplanations[activeStanza].label}</h3>
-            <p>{visualExplanations[activeStanza].tamil}</p>
+        <div className="poem-visual-story">
+          <div className="visual-story-heading">
+            <div><span className="eyebrow">{language === 'tamil' ? 'ஒவ்வொரு வரிக்கும் ஒரு காட்சி · 20 காட்சிகள்' : 'ONE SCENE FOR EVERY LINE · 20 FRAMES'}</span><h3>{language === 'tamil' ? 'கவிதை காட்சியாக உயிர்பெறட்டும்' : 'Watch the poem come to life'}</h3><p>{language === 'tamil' ? 'ஒவ்வொரு வரியையும் தேர்ந்தெடுக்கவும் அல்லது காட்சிகளை வரிசையாக இயக்கவும்.' : 'Tap any sentence to see its scene, or play the poem as a short visual story.'}</p></div>
+            <span className="visual-frame-count">{language === 'tamil' ? 'காட்சி' : 'FRAME'} <b>{String(visualIndex + 1).padStart(2, '0')}</b> / 20</span>
           </div>
-          <figure>
-            <img src={visualExplanations[activeStanza].image} alt={visualExplanations[activeStanza].tamil} />
-            <figcaption>படம் மூலம் பொருள் புரிதல் · {visualExplanations[activeStanza].label}</figcaption>
-          </figure>
-        </div>}
+          <div className="visual-story-layout">
+            <div className="scene-stage">
+              <AnimatePresence mode="wait"><motion.div className="scene-art-wrap" key={visualIndex} initial={reduceMotion ? false : { opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.01 }} transition={{ duration: .3 }}>
+                <PoemScene index={visualIndex} title={language === 'tamil' ? currentVisual.tamilTitle : sceneNames[visualIndex]} description={language === 'tamil' ? currentVisual.tamilDescription : currentVisual.description} />
+              </motion.div></AnimatePresence>
+              <div className="scene-controls">
+                <span>{String(visualIndex + 1).padStart(2, '0')} / 20</span>
+                <div>
+                  <button type="button" aria-label="Previous sentence scene" onClick={() => showPoemLine(Math.max(0, visualIndex - 1))} disabled={visualIndex === 0}><ArrowLeft size={16} /></button>
+                  <button type="button" className="scene-play" aria-label={speechPaused ? 'Resume visual story' : visualPlaying ? 'Pause visual story' : 'Play visual story'} onClick={toggleVisualStory}>{speechPaused ? <Play size={16} fill="currentColor" /> : visualPlaying ? <Pause size={16} /> : <Play size={16} fill="currentColor" />}</button>
+                  <button type="button" aria-label="Next sentence scene" onClick={() => showPoemLine(Math.min(poemLines.length - 1, visualIndex + 1))} disabled={visualIndex === poemLines.length - 1}><ArrowRight size={16} /></button>
+                </div>
+                <span>{visualPlaying ? (language === 'tamil' ? 'இயங்குகிறது' : 'PLAYING') : language === 'tamil' ? 'நிறுத்தப்பட்டது' : 'PAUSED'}</span>
+              </div>
+            </div>
+            <div className="scene-caption" aria-live="polite" aria-atomic="true">
+              <span>{language === 'tamil' ? currentVisual.tamilTitle : sceneNames[visualIndex]}</span>
+              <blockquote>{displayedPoemLines[visualIndex]}</blockquote>
+              <p>{language === 'tamil' ? currentVisual.tamilDescription : currentVisual.description}</p>
+              <button type="button" onClick={toggleVisualStory}>{speechPaused ? <Play size={15} fill="currentColor" /> : visualPlaying ? <Pause size={15} /> : <Play size={15} fill="currentColor" />}{speechPaused ? (language === 'tamil' ? 'தொடரவும்' : 'RESUME STORY') : visualPlaying ? (language === 'tamil' ? 'இடைநிறுத்து' : 'PAUSE STORY') : (language === 'tamil' ? 'காட்சிக்கதை இயக்கு' : 'PLAY VISUAL STORY')}</button>
+            </div>
+          </div>
+          <div className="visual-timeline" aria-label={language === 'tamil' ? 'ஒரு வரியின் காட்சியைத் தேர்ந்தெடுக்கவும்' : 'Choose a sentence scene'}>{displayedPoemLines.map((line, index) => <button type="button" key={index} className={visualIndex === index ? 'active' : ''} onClick={() => showPoemLine(index)} aria-label={`${language === 'tamil' ? 'காட்சி' : 'Scene'} ${index + 1}: ${line}`} aria-current={visualIndex === index ? 'true' : undefined}><span>{String(index + 1).padStart(2, '0')}</span></button>)}</div>
+          {speechNotice && <p className="visual-story-notice" role="status">{speechNotice}</p>}
+        </div>
         <div className="understand-block">
           <div className="understand-heading"><span className="eyebrow">A QUICK READING</span><h3>Understand the poem</h3></div>
           <div className="explanation-list">{(language === 'tamil' ? tamilExplanations : explanations).map((item, index) => <article className="explanation-item" key={item.question}>
