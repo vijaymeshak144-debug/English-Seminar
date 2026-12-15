@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9EAFE"/>
+      <stop offset="1" stop-color="#F4F8FF"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="380" y1="175" x2="810" y2="695" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9AA9BB"/>
+      <stop offset=".52" stop-color="#64748B"/>
+      <stop offset="1" stop-color="#3B4B61"/>
+    </linearGradient>
+    <linearGradient id="light" x1="395" y1="235" x2="735" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8F0F9" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#E8F0F9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="170" y="130" width="860" height="700" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v800H0z"/>
+  <circle cx="950" cy="170" r="72" fill="#fff" fill-opacity=".72"/>
+  <path fill="#C5D8ED" d="M0 588c174-49 300-36 457 2 175 43 353 35 743-61v271H0z"/>
+  <ellipse cx="596" cy="674" fill="#23374F" fill-opacity=".22" filter="url(#shadow)" rx="353" ry="55"/>
+  <path fill="url(#stone)" stroke="#52657C" stroke-width="8" d="m285 604 18-99-29-83 58-92 34-103 91-78 102-50 96 24 104 70 70 78 47 121 32 102-42 122-81 70-105 32-121-17-106 28-111-53z"/>
+  <path fill="url(#light)" d="m332 489 48-162 83-116 96-85 10 126-63 116 35 125-82 104-95-33z"/>
+  <path stroke="#273B52" stroke-linecap="round" stroke-linejoin="round" stroke-width="18" d="m647 126-41 118 46 73-64 91 45 93-57 96 18 115"/>
+  <path stroke="#D8E9FC" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="m647 126-41 118 46 73-64 91 45 93-57 96 18 115"/>
+  <path stroke="#8FA6C0" stroke-linecap="round" stroke-width="7" d="m650 316-99-24-36 42m73 74-102 5-38 49m184 35 93 26 34 47"/>
+  <path fill="#fff" fill-opacity=".32" d="m460 242 86-69-20 142-72 74 6-147zm260 6 84 54 28 82-112-76v-60z"/>
+</svg>

@@ -126,7 +126,7 @@ const tamilExplanations = [
 ]
 
 const visualExplanations = [
-  { tamil: 'கல் என்றால் கடினமான பொருள். ஆனால் நேரம் செல்லும்போது பிளவுகள் ஏற்படலாம்.', label: 'கல் மற்றும் பிளவு', image: 'https://images.unsplash.com/photo-1526237761934-1a8e5f7d1f0d?auto=format&fit=crop&w=900&q=82' },
+  { tamil: 'கல் என்றால் கடினமான பொருள். ஆனால் நேரம் செல்லும்போது பிளவுகள் ஏற்படலாம்.', label: 'கல் மற்றும் பிளவு', image: '/rock-fracture.svg' },
   { tamil: 'பெருமையாக நிமிர்ந்து நிற்கும் மனிதரைப் போல கற்கள் தம்மை வெளிப்படுத்துகின்றன.', label: 'அமைதியான மேற்பரப்பு', image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82' },
   { tamil: 'கடல் தொடர்ந்து நகரும்; வாழ்க்கையின் மாற்றங்களும் மனிதனின் மனதில் தொடர்ந்திருக்கும்.', label: 'நகரும் அலைகள்', image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82' },
   { tamil: 'ஒரு சிறிய காயம் கடினமான கல்லிலும் மாற்றத்தை உருவாக்கலாம். மனித மனமும் இப்படித்தான்.', label: 'திறந்த காயம்', image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=82' },
