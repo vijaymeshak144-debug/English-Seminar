@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Menu, Pause, Play, RotateCcw, Volume2, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, Check, Menu, Pause, Play, RotateCcw, Sparkles, Volume2, X } from 'lucide-react'
 
 const poemLines = [
   "Even rocks crack, I'm telling you,",
@@ -161,6 +161,8 @@ const phases = [
   { label: 'Interactive game', seconds: 60, target: 'game' },
   { label: 'Conclusion', seconds: 75, target: 'conclusion' },
 ]
+const journeySteps = ['Meet the poem', 'Find the meaning', 'Try the idea', 'Take it with you']
+const firstThoughts = ['Nothing is happening', 'Change is happening quietly', 'It is about to break']
 const totalSeconds = phases.reduce((total, phase) => total + phase.seconds, 0)
 const formatTime = (seconds) => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
 
@@ -176,6 +178,7 @@ function App() {
   const [speechPaused, setSpeechPaused] = useState(false)
   const [speechNotice, setSpeechNotice] = useState('')
   const [activeStanza, setActiveStanza] = useState(0)
+  const [firstThought, setFirstThought] = useState(null)
   const [presentation, setPresentation] = useState({ active: false, paused: false, phase: 0, elapsed: 0 })
   const [lastSpokenPhase, setLastSpokenPhase] = useState(0)
   const [game, setGame] = useState({ level: 0, cracks: 0, score: 0, selected: null, feedback: '', complete: false })
@@ -246,22 +249,26 @@ function App() {
         if (!current.active || current.paused) return current
         const nextElapsed = Math.min(current.elapsed + 1, phase.seconds)
         if (nextElapsed < phase.seconds) return { ...current, elapsed: nextElapsed }
+        if (current.phase === 0 && firstThought === null) {
+          return current.elapsed >= phase.seconds ? current : { ...current, elapsed: phase.seconds }
+        }
         if (current.phase === 2 && !game.complete) {
           return current.elapsed >= phase.seconds ? current : { ...current, elapsed: phase.seconds }
         }
-        if (current.phase === phases.length - 1) return { ...current, elapsed: phase.seconds, active: false }
+        if (current.phase === phases.length - 1) return { ...current, elapsed: phase.seconds, paused: true }
         return { ...current, phase: current.phase + 1, elapsed: 0 }
       })
     }, 1000)
     return () => window.clearInterval(interval)
-  }, [presentation.active, presentation.paused, presentation.phase, game.complete])
+  }, [presentation.active, presentation.paused, presentation.phase, game.complete, firstThought])
 
   useEffect(() => {
     if (!presentation.active) return
     const phaseIndex = presentation.phase
-    document.getElementById(phases[phaseIndex].target)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
     if (phaseIndex === lastSpokenPhase) return
     setLastSpokenPhase(phaseIndex)
+    if (phaseIndex === 0) speakAt.current?.(0, 0)
     if (phaseIndex === 1) speakAt.current?.(1, 6)
     if (phaseIndex === 2) stopSpeech()
     if (phaseIndex === 3) speakAt.current?.(7, 7)
@@ -278,10 +285,12 @@ function App() {
 
   const startPresentation = () => {
     stopSpeech()
+    setMobileOpen(false)
+    setFirstThought(null)
     setGame({ level: 0, cracks: 0, score: 0, selected: null, feedback: '', complete: false })
     setLastSpokenPhase(0)
     setPresentation({ active: true, paused: false, phase: 0, elapsed: 0 })
-    document.getElementById('guide')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
     speakAt.current?.(0, 0)
   }
 
@@ -301,8 +310,23 @@ function App() {
     startPresentation()
   }
 
+  const moveToPhase = (phase) => {
+    if (phase < 0 || phase >= phases.length) return
+    if (presentation.phase === 2 && !game.complete && phase > presentation.phase) return
+    stopSpeech()
+    setPresentation((current) => ({ ...current, phase, elapsed: 0, paused: false }))
+  }
+
   const scrollTo = (id) => {
     setMobileOpen(false)
+    if (presentation.active) {
+      stopSpeech()
+      setPresentation((current) => ({ ...current, active: false, paused: false }))
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+      }, 0)
+      return
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 
@@ -324,8 +348,10 @@ function App() {
   const presentationProgress = Math.min(100, (phaseElapsed / totalSeconds) * 100)
   const remainingTime = Math.max(0, totalSeconds - phaseElapsed)
   const waitingForGame = presentation.active && presentation.phase === 2 && presentation.elapsed >= phases[2].seconds && !game.complete
+  const journeyComplete = presentation.phase === phases.length - 1 && presentation.elapsed >= phases[phases.length - 1].seconds
+  const canContinue = presentation.phase === 0 ? firstThought !== null : presentation.phase !== 2 || game.complete
 
-  return <div className="experience-shell">
+  return <div className={`experience-shell ${presentation.active ? 'guided-active' : ''}`}>
     <header className="xp-header">
       <a className="xp-brand" href="#home" onClick={(event) => { event.preventDefault(); scrollTo('home') }}><span className="xp-mark">P</span><span>PRIDE <i> / </i> SEMINAR</span></a>
       <nav className={mobileOpen ? 'xp-nav open' : 'xp-nav'} aria-label="Main navigation">
@@ -333,9 +359,10 @@ function App() {
       </nav>
       <div className="header-actions">
         {presentation.active ? <div className="timer-controls">
-          <span className="timer-readout" aria-live="polite">{waitingForGame ? 'WAITING FOR THE LAST CRACK' : `${phases[presentation.phase].label.toUpperCase()} · ${formatTime(remainingTime)}`}</span>
-          <button aria-label={presentation.paused ? 'Resume seminar' : 'Pause seminar'} onClick={togglePresentation}>{presentation.paused ? <Play size={15} /> : <Pause size={15} />}</button>
+          <span className="timer-readout" aria-live="polite">{waitingForGame ? 'ANSWER ALL 3 TO CONTINUE' : journeyComplete ? 'JOURNEY COMPLETE' : `${phases[presentation.phase].label.toUpperCase()} · ${formatTime(remainingTime)}`}</span>
+          {!journeyComplete && <button aria-label={presentation.paused ? 'Resume seminar' : 'Pause seminar'} onClick={togglePresentation}>{presentation.paused ? <Play size={15} /> : <Pause size={15} />}</button>}
           <button aria-label="Restart seminar" onClick={restartPresentation}><RotateCcw size={15} /></button>
+          <button aria-label="Exit seminar" onClick={() => scrollTo('home')}><X size={15} /></button>
         </div> : <button className="start-seminar header-start" onClick={startPresentation}><Play size={13} fill="currentColor" /> START 5-MINUTE SEMINAR</button>}
         <button className="mobile-menu" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={19} /> : <Menu size={19} />}</button>
       </div>
@@ -343,7 +370,7 @@ function App() {
 
     {presentation.active && <div className="presentation-progress" aria-label={`Presentation ${Math.round(presentationProgress)} percent complete`}><span style={{ width: `${presentationProgress}%` }} /></div>}
 
-    <main>
+    <main className={presentation.active ? 'guided-mode' : ''} data-phase={presentation.phase}>
       <section id="home" className="xp-hero">
         <div className="hero-backdrop" />
         <div className="hero-vignette" />
@@ -361,7 +388,19 @@ function App() {
       </section>
 
       <section id="guide" className="guide-section section-wrap">
-        <div className="section-intro"><span className="eyebrow">LISTEN · 01</span><h2>AI Poetry Guide</h2><p>Short, spoken notes for a close reading. Choose a voice, then let the poem unfold.</p></div>
+        <div className="section-intro"><span className="eyebrow">{presentation.active ? 'STEP 01 · GET CURIOUS' : 'LISTEN · 01'}</span><h2>{presentation.active ? 'Start with your first instinct.' : 'AI Poetry Guide'}</h2><p>{presentation.active ? 'Before the poem explains itself, notice what you expect to find beneath a calm surface.' : 'Short, spoken notes for a close reading. Choose a voice, then let the poem unfold.'}</p></div>
+        {presentation.active && <div className="warmup-card">
+          <div className="warmup-heading">
+            <span className="warmup-icon"><Sparkles size={18} /></span>
+            <div><span className="warmup-label">A 10-SECOND GUT CHECK</span><h3>A rock looks completely still. What do you think is happening underneath?</h3></div>
+          </div>
+          <div className="warmup-choices">
+            {firstThoughts.map((thought, index) => <button key={thought} className={firstThought === index ? 'selected' : ''} aria-pressed={firstThought === index} onClick={() => setFirstThought(index)}>
+              <span>{String.fromCharCode(65 + index)}</span>{thought}{firstThought === index && <Check size={16} />}
+            </button>)}
+          </div>
+          {firstThought !== null && <p className="warmup-feedback" role="status"><Check size={15} /> Keep that thought. The poem will reveal what the still surface has been hiding.</p>}
+        </div>}
         <div className="guide-layout">
           <div className="guide-console">
             <div className="console-top"><span><Volume2 size={15} /> BROWSER VOICE · {language === 'tamil' ? 'TAMIL / தமிழ்' : 'ENGLISH'}</span><span>{String(guideIndex + 1).padStart(2, '0')} / 08</span></div>
@@ -463,6 +502,24 @@ function App() {
         <div className="conclusion-backdrop" />
         <div className="conclusion-content section-wrap"><span className="eyebrow">CARRY THIS WITH YOU · 04</span><h2>Strength does not mean<br />the absence of pain.</h2><p>Even the strongest-looking people may have hidden struggles.</p><button className="conclusion-voice" onClick={() => replayNarration(7)}><Volume2 size={16} /> HEAR THE CONCLUSION</button><strong>ALL THE MORE SO,<br /><em>PEOPLE.</em></strong></div>
       </section>
+      {presentation.active && <div className="journey-dock" aria-label="Seminar step controls">
+        <div className="journey-overview">
+          <span className="journey-kicker">YOUR JOURNEY</span>
+          <div className="journey-steps" aria-label={`Step ${presentation.phase + 1} of ${phases.length}`}>
+            {journeySteps.map((step, index) => <div className={`journey-step ${index === presentation.phase ? 'current' : index < presentation.phase ? 'complete' : ''}`} key={step} aria-current={index === presentation.phase ? 'step' : undefined}>
+              <span>{index < presentation.phase ? <Check size={13} /> : `0${index + 1}`}</span><span>{step}</span>
+            </div>)}
+          </div>
+        </div>
+        <div className="journey-actions">
+          <button className="journey-back" onClick={() => moveToPhase(presentation.phase - 1)} disabled={presentation.phase === 0}><ArrowLeft size={16} /> BACK</button>
+          {presentation.phase === phases.length - 1
+            ? <button className="journey-next" onClick={() => scrollTo('home')}><Check size={16} /> FINISH JOURNEY</button>
+            : <button className="journey-next" onClick={() => moveToPhase(presentation.phase + 1)} disabled={!canContinue}>
+              {!canContinue ? presentation.phase === 0 ? 'MAKE YOUR PICK' : 'ANSWER TO CONTINUE' : <>CONTINUE <ArrowRight size={16} /></>}
+            </button>}
+        </div>
+      </div>}
     </main>
 
     <footer className="xp-footer"><span>PRIDE · DAHLIA RAVIKOVITCH</span><span>A FIVE-MINUTE POETRY EXPERIENCE</span><button onClick={() => scrollTo('home')}>BACK TO THE BEGINNING <ArrowUp /></button></footer>
