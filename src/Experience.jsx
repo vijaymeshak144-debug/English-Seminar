@@ -32,6 +32,37 @@ const stanzas = [
   { title: 'The open wound', lines: [15, 19] },
 ]
 
+const tamilStanzas = [
+  { title: 'முதல் அறிகுறி', lines: [
+    'கற்களும் பிளவுபடுகின்றன, நான் சொல்லுகிறேன்;',
+    'அது அவற்றின் வயது காரணமாக மட்டும் இல்லை.',
+    'ஆண்டுகள் பலகாலம் அவை முதுகைமேல் கிடக்கின்றன',
+    'வெப்பத்திலும் குளிரிலும்;',
+    'இத்தனை ஆண்டுகள்',
+    'அவை அமைதியாக இருக்கின்றன என்ற மாயையை உருவாக்குகின்றன.',
+  ] },
+  { title: 'ஒரு வகை பெருமை', lines: [
+    'அவை அசையாததால் பிளவுகள் தெரியவில்லை.',
+    'ஒரு வகை பெருமை.',
+    'ஆண்டுகள் கடந்து போகின்றன; அவை காத்திருக்கின்றன.',
+    'எந்தக்கை அவற்றை உடைக்கப் போகிறதோ',
+    'அது இன்னும் வரவில்லை.',
+  ] },
+  { title: 'அலைகள் அலைபாயும் கடல்', lines: [
+    'ஆனாலும் பாசி வளர்கிறது, கடற்பாசி',
+    'சிறகடிக்கிறது;',
+    'கடல் கீறிக்கொண்டு பின்வாங்குகிறது',
+    'அப்படியும் அவை அசையாததாகத் தெரிகின்றன.',
+  ] },
+  { title: 'திறந்த காயம்', lines: [
+    'சிறிய அலை கற்களைத் தேய்த்துக்கொண்டு',
+    'வந்து போகிறது.',
+    'திடீரென கல்லில் திறந்த காயம் ஏற்படுகிறது.',
+    'கற்கள் பிளக்கும் போது அது ஆச்சரியமாக வருகிறது.',
+    'மனிதர்களைப் பற்றி என்ன சொல்ல?',
+  ] },
+]
+
 const narration = [
   {
     label: 'The poet',
@@ -67,12 +98,38 @@ const narration = [
   },
 ]
 
+const tamilNarration = [
+  { label: 'கவிஞர்', text: 'தாலியா ரவிகோவிட்ச் ஒரு இசுரேலி கவிஞர் மற்றும் மொழிபெயர்ப்பாளர். 1998-ஆம் ஆண்டு கவிதைக்கான இசுரேல் விருது பெற்றார். எபிரேய நவீன இலக்கியத்தின் முக்கிய கவிஞர்களில் ஒருவர் என்று கருதப்படுகிறார்.' },
+  { label: 'கவிதை', text: 'இந்தக் கவிதை ஒரு வியப்பான உண்மையில் தொடங்குகிறது: கற்களும் பிளவுபடும். பல ஆண்டுகள் வெயிலும் குளிரும் கடலின் அலைகளும் அவற்றைச் சுற்றி நகரும்; வெளியே அமைதியாகத் தெரிந்தாலும், உள்ளே மாற்றம் நிகழ்ந்து கொண்டிருக்கும்.' },
+  { label: 'முதல் பகுதி', text: 'கற்கள் வயதாகியதால் மட்டும் பிளவுபடுவது அல்ல என்று கவிஞர் சொல்கிறார். அவை நீண்ட ஆண்டுகள் வெப்பத்திலும் குளிரிலும் மௌனமாக அமைகின்றன. இந்த நீண்ட மௌனம் அமைதியின் மாயையை உருவாக்குகிறது.' },
+  { label: 'இரண்டாம் பகுதி', text: 'கற்கள் அசையாததால் பிளவுகள் வெளியில் தெரியவில்லை. இது ஒரு வகை பெருமை என்று கவிஞர் கூறுகிறார். அவை உடைக்கும் சக்தி வரும் வரை பல ஆண்டுகள் பொறுமையாகக் காத்திருக்கின்றன.' },
+  { label: 'மூன்றாம் பகுதி', text: 'பாசியும் கடற்பாசியும் அசைகின்றன. கடல் முன்னே வந்து பின்னே செல்கிறது. சுற்றுச்சூழல் நகர்ந்து கொண்டிருக்கிறது; ஆனால் கற்கள் அசையாததாகத் தோன்றுகின்றன.' },
+  { label: 'நான்காம் பகுதி', text: 'ஒரு சிறிய அலை கல்லைத் தேய்க்கிறது; வருகிறது, போகிறது. திடீரென கல்லில் ஒரு திறந்த காயம் உண்டாகிறது. பிளவு முன்பே இருந்தது, ஆனால் அதைக் காண அலை வந்து சென்ற நேரம் மட்டுமே இருந்தது.' },
+  { label: 'முக்கிய பொருள்', text: 'கற்கள் அமைதியாகவும் உறுதியாகவும் காணப்படும் மனிதர்களைக் குறிப்பதாகச் சுட்டிக்காட்டலாம். கண்ணுக்குத் தெரியாத பிளவுகள் நாம் மற்றவர்களுக்கு வெளிப்படுத்தாத வலியையும் சோர்வையும் குறிக்கின்றன.' },
+  { label: 'முடிவு', text: 'கவிதையின் முடிவு: மனிதர்களுக்கும் இது அதிகமாய் உண்மையாகும். அமைதியாகத் தெரியும் ஒருவருக்கும் கண்ணுக்குத் தெரியாத போராட்டங்கள் இருக்கலாம். வலிமை என்பது வலி இல்லாதது என்று அர்த்தமல்ல.' },
+]
+
 const explanations = [
   { question: 'Why do the rocks appear calm?', answer: 'They do not move. Their stillness creates an illusion of calm.', narration: 2 },
   { question: 'Why do their cracks stay hidden?', answer: 'The rocks lie still for years, so the cracks are not easy to see.', narration: 3 },
   { question: 'What does “a kind of pride” suggest?', answer: 'The rocks seem self-contained and steady, even though they can break.', narration: 3 },
   { question: 'Why an “open wound”?', answer: 'The sudden visible crack turns a hidden break into an image of injury.', narration: 5 },
   { question: 'Why compare rocks with people?', answer: 'People, too, may look strong while carrying pain others cannot see.', narration: 6 },
+]
+
+const tamilExplanations = [
+  { question: 'கற்கள் ஏன் அமைதியாகத் தெரிகின்றன?', answer: 'அவை அசைவதில்லை. அந்த அசையாமை அமைதியின் மாயையை உருவாக்குகிறது.' },
+  { question: 'பிளவுகள் ஏன் தெரியவில்லை?', answer: 'கற்கள் பல ஆண்டுகள் அசையாமல் இருக்கின்றன. அதனால் உள்ளே இருக்கும் பிளவுகள் பார்வைக்கு மறைந்திருக்கின்றன.' },
+  { question: '“ஒரு வகை பெருமை” என்பது என்ன?', answer: 'கற்கள் தங்களை உறுதியாய் வைத்துக் காட்டுகின்றன. ஆனால் அவர்கள் உடையக் கூடியவர்களாகவும் இருக்கலாம்.' },
+  { question: '“திறந்த காயம்” ஏன்?', answer: 'திடீரெனத் தெரியும் பிளவு கண்ணுக்குத் தெரியாத வலியைக் காட்டுகிறது.' },
+  { question: 'கற்களை மனிதர்களுடன் ஏன் ஒப்பிடுகிறார்கள்?', answer: 'மனிதர்களும் வெளியில் வலிமையாகத் தெரியலாம்; ஆனால் உள்ளே வேதனை மறைந்திருக்கலாம்.' },
+]
+
+const visualExplanations = [
+  { tamil: 'கல் என்றால் கடினமான பொருள். ஆனால் நேரம் செல்லும்போது பிளவுகள் ஏற்படலாம்.', label: 'கல் மற்றும் பிளவு', image: 'https://images.unsplash.com/photo-1526237761934-1a8e5f7d1f0d?auto=format&fit=crop&w=900&q=82' },
+  { tamil: 'பெருமையாக நிமிர்ந்து நிற்கும் மனிதரைப் போல கற்கள் தம்மை வெளிப்படுத்துகின்றன.', label: 'அமைதியான மேற்பரப்பு', image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=82' },
+  { tamil: 'கடல் தொடர்ந்து நகரும்; வாழ்க்கையின் மாற்றங்களும் மனிதனின் மனதில் தொடர்ந்திருக்கும்.', label: 'நகரும் அலைகள்', image: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=82' },
+  { tamil: 'ஒரு சிறிய காயம் கடினமான கல்லிலும் மாற்றத்தை உருவாக்கலாம். மனித மனமும் இப்படித்தான்.', label: 'திறந்த காயம்', image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=82' },
 ]
 
 const questions = [
@@ -110,6 +167,7 @@ const formatTime = (seconds) => `${String(Math.floor(seconds / 60)).padStart(2, 
 function App() {
   const reduceMotion = useReducedMotion()
   const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
+  const [language, setLanguage] = useState('english')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [voices, setVoices] = useState([])
   const [selectedVoice, setSelectedVoice] = useState('')
@@ -149,10 +207,11 @@ function App() {
     setSpeaking(true)
     setSpeechPaused(false)
     setSpeechNotice('')
-    const utterance = new window.SpeechSynthesisUtterance(narration[index].text)
+    const spokenText = language === 'tamil' ? tamilNarration[index].text : narration[index].text
+    const utterance = new window.SpeechSynthesisUtterance(spokenText)
     const voice = voices.find((item) => item.voiceURI === selectedVoice)
     if (voice) utterance.voice = voice
-    utterance.lang = voice?.lang || 'en-US'
+    utterance.lang = voice?.lang || (language === 'tamil' ? 'ta-IN' : 'en-US')
     utterance.rate = 0.94
     utterance.onend = () => {
       if (currentRun !== speechRun.current) return
@@ -305,9 +364,13 @@ function App() {
         <div className="section-intro"><span className="eyebrow">LISTEN · 01</span><h2>AI Poetry Guide</h2><p>Short, spoken notes for a close reading. Choose a voice, then let the poem unfold.</p></div>
         <div className="guide-layout">
           <div className="guide-console">
-            <div className="console-top"><span><Volume2 size={15} /> BROWSER VOICE · ENGLISH</span><span>{String(guideIndex + 1).padStart(2, '0')} / 08</span></div>
+            <div className="console-top"><span><Volume2 size={15} /> BROWSER VOICE · {language === 'tamil' ? 'TAMIL / தமிழ்' : 'ENGLISH'}</span><span>{String(guideIndex + 1).padStart(2, '0')} / 08</span></div>
+            <div className="language-switch" aria-label="Explanation language">
+              <button className={language === 'english' ? 'active' : ''} onClick={() => setLanguage('english')}><span>EN</span> English</button>
+              <button className={language === 'tamil' ? 'active' : ''} onClick={() => setLanguage('tamil')}><span>தமிழ்</span> தமிழ் விளக்கம்</button>
+            </div>
             <div className="voice-picker"><label htmlFor="voice-choice">VOICE</label><select id="voice-choice" value={selectedVoice} onChange={(event) => setSelectedVoice(event.target.value)} disabled={!voices.length}><option value="">Default English voice</option>{voices.map((voice) => <option value={voice.voiceURI} key={voice.voiceURI}>{voice.name} · {voice.lang}</option>)}</select></div>
-            <div className={`subtitle-panel ${speaking ? 'is-speaking' : ''}`} aria-live="polite" aria-atomic="true"><span className="subtitle-label">{speechPaused ? 'PAUSED' : speaking ? 'NOW SPEAKING' : 'CURRENT SECTION'}</span><p>{narration[guideIndex].text}</p></div>
+            <div className={`subtitle-panel ${speaking ? 'is-speaking' : ''}`} aria-live="polite" aria-atomic="true"><span className="subtitle-label">{speechPaused ? 'PAUSED' : speaking ? 'NOW SPEAKING' : 'CURRENT SECTION'}</span><p>{language === 'tamil' ? tamilNarration[guideIndex].text : narration[guideIndex].text}</p></div>
             <div className="voice-controls">
               <button className="voice-play" onClick={() => speakAt.current?.(guideIndex, narration.length - 1)}><Play size={15} fill="currentColor" /> PLAY</button>
               <button onClick={() => { if (hasSpeech && speaking) { window.speechSynthesis.pause(); setSpeechPaused(true) } }} disabled={!speaking || speechPaused}><Pause size={15} /> PAUSE</button>
@@ -330,16 +393,27 @@ function App() {
           <div className="stanza-rail" aria-label="Choose a poem section">{stanzas.map((stanza, index) => <button key={stanza.title} className={`${activeStanza === index ? 'active' : ''} ${guideIndex === index + 2 ? 'narrated' : ''}`} onClick={() => setActiveStanza(index)} aria-label={`Show stanza ${index + 1}: ${stanza.title}`}><span>0{index + 1}</span><i /></button>)}</div>
           <AnimatePresence mode="wait"><motion.div className="stanza-view" key={activeStanza} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.32 }}>
             <span className="stanza-count">STANZA 0{activeStanza + 1} <i> / 04</i></span>
-            <h3>{stanzas[activeStanza].title}</h3>
-            <div className="poem-lines">{poemLines.slice(stanzas[activeStanza].lines[0], stanzas[activeStanza].lines[1] + 1).map((line, index) => <p key={line} className={guideIndex === activeStanza + 2 && speaking ? 'spoken-line' : ''}>{line}</p>)}</div>
+            <h3>{language === 'tamil' ? tamilStanzas[activeStanza].title : stanzas[activeStanza].title}</h3>
+            <div className="poem-lines">{(language === 'tamil' ? tamilStanzas[activeStanza].lines : poemLines.slice(stanzas[activeStanza].lines[0], stanzas[activeStanza].lines[1] + 1)).map((line, index) => <p key={line} className={guideIndex === activeStanza + 2 && speaking ? 'spoken-line' : ''}>{line}</p>)}</div>
             <button className="replay-stanza" onClick={() => replayNarration(activeStanza + 2)}><Volume2 size={15} /> REPLAY THIS STANZA</button>
           </motion.div></AnimatePresence>
           <div className="stanza-arrows"><button aria-label="Previous stanza" onClick={() => setActiveStanza((current) => Math.max(0, current - 1))} disabled={activeStanza === 0}><ArrowLeft size={17} /></button><button aria-label="Next stanza" onClick={() => setActiveStanza((current) => Math.min(stanzas.length - 1, current + 1))} disabled={activeStanza === stanzas.length - 1}><ArrowRight size={17} /></button></div>
         </div>
+        {language === 'tamil' && <div className="visual-reading">
+          <div className="visual-reading-copy">
+            <span className="eyebrow">பார்வை விளக்கம் · VISUAL MEANING</span>
+            <h3>{visualExplanations[activeStanza].label}</h3>
+            <p>{visualExplanations[activeStanza].tamil}</p>
+          </div>
+          <figure>
+            <img src={visualExplanations[activeStanza].image} alt={visualExplanations[activeStanza].tamil} />
+            <figcaption>படம் மூலம் பொருள் புரிதல் · {visualExplanations[activeStanza].label}</figcaption>
+          </figure>
+        </div>}
         <div className="understand-block">
           <div className="understand-heading"><span className="eyebrow">A QUICK READING</span><h3>Understand the poem</h3></div>
-          <div className="explanation-list">{explanations.map((item, index) => <article className="explanation-item" key={item.question}>
-            <span className="explanation-index">0{index + 1}</span><div><h4>{item.question}</h4><p>{item.answer}</p></div><button aria-label={`Speak explanation: ${item.question}`} onClick={() => replayNarration(item.narration)}><Volume2 size={16} /></button>
+          <div className="explanation-list">{(language === 'tamil' ? tamilExplanations : explanations).map((item, index) => <article className="explanation-item" key={item.question}>
+            <span className="explanation-index">0{index + 1}</span><div><h4>{item.question}</h4><p>{item.answer}</p></div><button aria-label={`Speak explanation: ${item.question}`} onClick={() => replayNarration(item.narration ?? (index >= 3 ? 5 : index >= 2 ? 3 : index + 2))}><Volume2 size={16} /></button>
           </article>)}</div>
         </div>
       </section>
