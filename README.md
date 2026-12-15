@@ -1,6 +1,6 @@
-# PRIDE — Even Rocks Crack
+# PRIDE — The AI Poetry Experience
 
-An interactive poetry seminar exhibition built with React, Vite, Tailwind CSS, Framer Motion, and Lucide React.
+A short, interactive poetry seminar built with React, Vite, Tailwind CSS, and Framer Motion.
 
 ## Run locally
 
@@ -11,14 +11,14 @@ npm run dev
 
 Open the local URL printed by Vite. Create a production build with `npm run build` and preview it with `npm run preview`.
 
-## Replace the film
+## Browser narration
 
-In `src/App.jsx`, find the `VIDEO_SOURCE` constant and replace its URL with the path or URL of the finished film. For a local video, add it under `public/media/` and use a path such as `/media/pride-film.mp4`. The film panel retains its poster image, custom play/pause button, and fullscreen control.
+The AI Poetry Guide speaks its written scripts with the browser's Web Speech API. Voice availability depends on the browser and operating system. No API key, paid service, or external AI integration is required.
 
-## Seminar details
+## Presentation flow
 
-Edit the seminar fields and member list directly in the page. Changes are saved in this browser using local storage.
+Use **Start 5-Minute Seminar** to begin the timed introduction, poem reading, interactive game, and conclusion. The timer pauses with the presenter and waits for the game to be completed before moving on.
 
 ## Notes
 
-Photography is loaded from Unsplash and the temporary video uses MDN's public sample media. Internet access is needed for those assets and the hosted font families.
+Ocean photography and hosted fonts load from the web, so an internet connection is needed for those visual assets. The game boulder is rendered locally as SVG.
